@@ -221,7 +221,7 @@
 
 		<script>
 			let setupDownloadUrl = "";
-			let standaloneDownloadUrl = "";
+			// let standaloneDownloadUrl = "";
 			
 			function download(url, filename) {
 				const dialog = document.getElementById('downloading-app-dialog');
@@ -240,13 +240,13 @@
 				download(setupDownloadUrl, "install.exe");
 			}
 
-			function downloadStandalone() {
-				dataLayer.push({'event': 'SharpAlertStandaloneDownloadButtonClicked'});
-				download(standaloneDownloadUrl, "SharpAlert.exe");
-			}
+			// function downloadStandalone() {
+			// 	dataLayer.push({'event': 'SharpAlertStandaloneDownloadButtonClicked'});
+			// 	download(standaloneDownloadUrl, "SharpAlert.exe");
+			// }
 
 			const installerButtons = document.querySelectorAll('.installer-button');
-			const standaloneButtons = document.querySelectorAll('.standalone-button');
+			// const standaloneButtons = document.querySelectorAll('.standalone-button');
 
 			fetch('https://api.github.com/repos/BunnyTub/SharpAlert-releases/releases/latest')
 			.then(response => response.text())
@@ -254,14 +254,14 @@
 				let release = JSON.parse(version);
 
 				let assetSetup = release.assets.find(asset => asset.name.endsWith("Setup.exe"));
-				let assetStandalone = release.assets.find(asset => asset.name.endsWith("Portable.zip"));
+				// let assetStandalone = release.assets.find(asset => asset.name.endsWith("Portable.zip"));
 
 				setupDownloadUrl = assetSetup.browser_download_url;
-				standaloneDownloadUrl = assetStandalone.browser_download_url;
+				// standaloneDownloadUrl = assetStandalone.browser_download_url;
 
 				let downloadCounter = document.getElementById("download-count");
 
-				downloadCounter.innerHTML = `<br><i class="fa-solid fa-download"></i> ${assetSetup.download_count + assetStandalone.download_count} downloads total (since ${new Date(release.updated_at).toLocaleDateString()})`;
+				downloadCounter.innerHTML = `<br><i class="fa-solid fa-download"></i> ${assetSetup.download_count} downloads total (since ${new Date(release.updated_at).toLocaleDateString()})`;
 
 				// let releaseInfo = "Version: " + release.tag_name.substring(1) +
 				// 	"\nFile size: " + (asset.size / 1024 / 1024).toFixed(2) + " MB" +
@@ -277,14 +277,14 @@
 					button.disabled = false;
 				});
 
-				standaloneButtons.forEach(button => {
-					button.removeAttribute("onclick");
-					button.addEventListener('click', function (e) {
-						downloadStandalone();
-					})
-					button.innerHTML = `Download v${release.tag_name} Standalone<br>Windows 10/11 (x64)`;
-					button.disabled = false;
-				});
+				// standaloneButtons.forEach(button => {
+				// 	button.removeAttribute("onclick");
+				// 	button.addEventListener('click', function (e) {
+				// 		downloadStandalone();
+				// 	})
+				// 	button.innerHTML = `Download v${release.tag_name} Standalone<br>Windows 10/11 (x64)`;
+				// 	button.disabled = false;
+				// });
 			})
 			.catch(error => {
 				console.error("Couldn't get the latest version of SharpAlert.", error);
